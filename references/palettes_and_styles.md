@@ -19,7 +19,7 @@
 | **7** | **Dusk Violet & Pine Teal（高级冷暖撞色）** | `#5B4B8A`, `#2A8C7B`, `#9B8EC4`, `#C87D55` | 紫青暖橙撞色，高级感与辨识度兼备；适合 2–4 组核心系列对比（5–6 组可扩展：`#355C7D`, `#E2A86B`） |
 | **8** | **经典蓝红强对比（Blue–Red High Contrast）** | `#08306B`, `#2171B5`, `#6BAED6`, `#FB6A4A`, `#CB181D`, `#67000D` | 深蓝系与正红/砖红系阶梯搭配；适用于冷/热、正/负、低/高参数梯度或双极工况对比 |
 
-> **多系列扩展原则**：当系列数超过 6 条时，优先将图表拆分为多面板子图；若必须在同一坐标系内绘制，应叠加不同线型（`'-'`, `'--'`, `'-.'`, `':'`）与空心/实心 Marker 区分，而非盲目堆砌相近色。
+> **多系列扩展原则**：6 条及以内的多工况曲线**默认全部采用连续实线（`'-'`）**，通过高对比顶刊配色 + 稀疏 Marker 清晰区分，保证曲线视觉流畅连续；仅当需要突出“实验 vs 仿真”成对对照、黑白打印要求，或同图超过 6 条实在难以区分时，才按需启用虚线（`'--'`, `'-.'`, `':'`）。超过 6 条时优先拆分为多面板子图。
 
 ### 2. 连续场 / 热图 / 方向场系列（编号 9–11）
 
@@ -76,63 +76,82 @@
 
 ---
 
-## 三、语言与字体三选一标准配置（Matplotlib）
+## 三、语言与字体三选一标准配置（Matplotlib，默认加粗）
 
 在所有模式下，均必须强制设置：
 - `plt.rcParams['axes.unicode_minus'] = False`（彻底防止负号乱码/方块）
 - `plt.rcParams['pdf.fonttype'] = 42` 与 `plt.rcParams['ps.fonttype'] = 42`（导出 PDF 保留 TrueType 可编辑文字，避免 Type 3 位图字体被期刊拒稿）
 - `plt.rcParams['axes.grid'] = False`（默认彻底关闭背景网格）
+- **默认全图采用加粗字体**（`font.weight = 'bold'`、`axes.labelweight = 'bold'`、`axes.titleweight = 'bold'`），确保缩进论文双栏后依然清晰锐利；如某期刊明确要求常规细体，将 `FONT_WEIGHT` 改为 `"normal"` 并将中文切回 `SimSun` 即可一键还原。
 
-### 选项 1｜全英文（Times New Roman）
+### 选项 1｜全英文（Times New Roman，默认加粗）
 
 ```python
 import matplotlib as mpl
 
 mpl.rcParams.update({
     "font.family": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix",
-    "axes.unicode_minus": False,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-    "axes.grid": False,
-    "xtick.direction": "in",
-    "ytick.direction": "in",
-})
-```
-
-### 选项 2｜全中文（宋体 SimSun）
-
-```python
-import matplotlib as mpl
-
-mpl.rcParams.update({
-    "font.family": ["SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", "STSong"],
-    "mathtext.fontset": "stix",
-    "axes.unicode_minus": False,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-    "axes.grid": False,
-    "xtick.direction": "in",
-    "ytick.direction": "in",
-})
-```
-
-### 选项 3｜中英混排（中文宋体 + 英文/数字/单位/数学符号 Times New Roman）
-
-在 Matplotlib ≥ 3.6 中，**必须直接向 `font.family` 传入字体名称列表**（而非仅设为 `"serif"` 再填 `font.serif`），才能在普通文本中触发逐字回退（西文/数字用 Times New Roman，汉字用宋体）。
-
-> **重要防踩坑（含 `$...$` 数学公式的中英混排字符串）**：一旦标签字符串同时包含汉字和 `$...$`（如轴标题“时间 $t$ (s)”），Matplotlib 会把整串交由 `mathtext` 引擎解析；若 `mathtext.fontset = 'stix'`，STIX 缺中文字形会导致汉字变方块！**正确实测方案**是设置 `mathtext.fontset = 'custom'` 并将 `mathtext.sf` 绑定到 `SimSun`，在含公式的轴标题中用 `\mathsf{中文}` 包裹汉字，变量自动用 `Times New Roman:italic`，单位用 `\mathrm{}` 保持正体，PNG 与 PDF（`pdf.fonttype = 42`）均零告警、零方块：
-
-```python
-import matplotlib as mpl
-
-mpl.rcParams.update({
-    "font.family": ["Times New Roman", "SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", "STSong"],
+    "font.weight": "bold",
+    "axes.labelweight": "bold",
+    "axes.titleweight": "bold",
     "mathtext.fontset": "custom",
-    "mathtext.rm": "Times New Roman",
-    "mathtext.it": "Times New Roman:italic",
+    "mathtext.rm": "Times New Roman:bold",
+    "mathtext.it": "Times New Roman:bold:italic",
     "mathtext.bf": "Times New Roman:bold",
-    "mathtext.sf": "SimSun",
+    "axes.unicode_minus": False,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "axes.grid": False,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+})
+```
+
+### 选项 2｜全中文（加粗宋体：华文中宋 STZhongsong）
+
+> **Windows 字体实测说明**：Windows 原生 `SimSun`（宋体）没有独立粗体字库，设 `bold` 不会变粗；`STZhongsong`（华文中宋）是原生加粗宋体，笔画粗细与 `Times New Roman Bold` 高度协调。若系统无 `STZhongsong`，自动回退至 `Microsoft YaHei`（Bold）/ `SimHei` / `SimSun`。
+
+```python
+import matplotlib as mpl
+
+mpl.rcParams.update({
+    "font.family": ["STZhongsong", "Microsoft YaHei", "SimHei", "SimSun", "Songti SC", "Noto Serif CJK SC"],
+    "font.weight": "bold",
+    "axes.labelweight": "bold",
+    "axes.titleweight": "bold",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Times New Roman:bold",
+    "mathtext.it": "Times New Roman:bold:italic",
+    "mathtext.bf": "Times New Roman:bold",
+    "mathtext.sf": "STZhongsong",
+    "axes.unicode_minus": False,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "axes.grid": False,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+})
+```
+
+### 选项 3｜中英混排（中文加粗宋体 STZhongsong + 英文/数字/单位/数学符号 Times New Roman Bold）
+
+在 Matplotlib ≥ 3.6 中，**必须直接向 `font.family` 传入字体名称列表**（而非仅设为 `"serif"` 再填 `font.serif`），才能在普通文本中触发逐字回退。
+
+> **重要防踩坑（含 `$...$` 数学公式的中英混排字符串）**：一旦标签字符串同时包含汉字和 `$...$`（如轴标题“时间 $t$ (s)”），Matplotlib 会把整串交由 `mathtext` 引擎解析；若 `mathtext.fontset = 'stix'`，STIX 缺中文字形会导致汉字变方块！**正确实测方案**是设置 `mathtext.fontset = 'custom'` 并将 `mathtext.sf` 绑定到 `STZhongsong`（常规细体时改 `'SimSun'`），在含公式的轴标题中用 `\mathsf{中文}` 包裹汉字，变量自动用 `Times New Roman:bold:italic`，单位用 `\mathrm{}` 保持正体加粗，PNG 与 PDF（`pdf.fonttype = 42`）均零告警、零方块：
+
+```python
+import matplotlib as mpl
+
+mpl.rcParams.update({
+    "font.family": ["Times New Roman", "STZhongsong", "Microsoft YaHei", "SimSun", "Songti SC", "Noto Serif CJK SC"],
+    "font.weight": "bold",
+    "axes.labelweight": "bold",
+    "axes.titleweight": "bold",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Times New Roman:bold",
+    "mathtext.it": "Times New Roman:bold:italic",
+    "mathtext.bf": "Times New Roman:bold",
+    "mathtext.sf": "STZhongsong",
     "axes.unicode_minus": False,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
@@ -200,6 +219,8 @@ mpl.rcParams.update({
   "schema_version": 1,
   "journal_style": "Powder Technology / Elsevier",
   "font_mode": "mixed",
+  "font_weight": "bold",
+  "line_style_mode": "solid",
   "dpi": 600,
   "palette_id": "1",
   "palette_name": "Nature (NPG)",
