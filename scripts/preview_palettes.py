@@ -402,7 +402,7 @@ def draw_simulated_mini_plot(
                 curves[idx],
                 color=colors[idx],
                 linewidth=1.7,
-                linestyle=LINE_STYLES[idx % len(LINE_STYLES)] if k > 4 else "-",
+                linestyle="-",
                 marker=LINE_MARKERS[idx % len(LINE_MARKERS)],
                 markersize=3.4,
                 markevery=(idx % 3, mark_step),
