@@ -1,4 +1,4 @@
-# 科研绘图助手（`Euraka`）教程
+# 科研绘图助手（`Eureka`）教程
 
 > 把实验或仿真数据直接丢给 AI，动鼠标点两轮简单选项（或者直接发一张好看的论文截图），就能一次性生成达到科研期刊投稿标准的高清图（≥ 600 DPI PNG + 可编辑矢量 PDF + 可复用 Python 源码）。
 
@@ -25,26 +25,26 @@
   打开 Antigravity 对话框，直接把下面这句话发给它就行：
 
   ```text
-  请帮我把这个 GitHub 仓库安装成我的全局 Antigravity Skill，并顺便检查画图需要的 Python 依赖（matplotlib、numpy、pandas、openpyxl）：https://github.com/themoment1944/Euraka
+  请帮我把这个 GitHub 仓库安装成我的全局 Antigravity Skill，并顺便检查画图需要的 Python 依赖（matplotlib、numpy、pandas、openpyxl）：https://github.com/themoment1944/Eureka
   ```
 
 - **方法 2：自己打开终端运行一行命令**
 
   ```powershell
   # Windows (PowerShell)
-  git clone https://github.com/themoment1944/Euraka.git "$HOME\.gemini\config\skills\Euraka"
+  git clone https://github.com/themoment1944/Eureka.git "$HOME\.gemini\config\skills\Eureka"
   ```
 
   ```bash
   # macOS / Linux
-  git clone https://github.com/themoment1944/Euraka.git ~/.gemini/config/skills/Euraka
+  git clone https://github.com/themoment1944/Eureka.git ~/.gemini/config/skills/Eureka
   ```
 
   装好之后**新开一个对话**，在电脑上任何一个文件夹里干活都能自动生效。
 
 ### 情况 2：你在用 Claude Code / Cursor / Codex 等其他本地 AI 工具
 
-把整个 `Euraka` 文件夹放到对应工具的 `skills/` 目录里就行（例如 `.claude/skills/`、`.cursor/skills/` 或 `.agents/skills/`）。  
+把整个 `Eureka` 文件夹放到对应工具的 `skills/` 目录里就行（例如 `.claude/skills/`、`.cursor/skills/` 或 `.agents/skills/`）。  
 *小区别：没有弹窗选项按钮的工具会自动改用文字分两轮列出 1、2、3 让你打数字回复，核心流程一样能走通。*
 
 ### 情况 3：你只用网页版大模型（ChatGPT / Claude / DeepSeek / Kimi 等）
@@ -56,7 +56,7 @@
 ## 三、装好后怎么用？（日常 4 步）
 
 **平常在 Antigravity 里怎么调用它？**
-- **点名调用（最稳）**：发数据时说一句 `用 Euraka 这个 skill 帮我画这份数据`，或者 `用科研绘图 skill 帮我处理这份表格`。
+- **点名调用（最稳）**：发数据时说一句 `用 Eureka 这个 skill 帮我画这份数据`，或者 `用科研绘图 skill 帮我处理这份表格`。
 - **自然说话自动触发**：不记名字也行，直接发数据说 `帮我把这份数据画成论文用的高清图`，Antigravity 会自动识别并按这套流程执行。
 
 把 Excel、CSV 表格发给 AI（本地路径、直接上传或粘贴表格都行），按下面 4 步走：
@@ -124,7 +124,7 @@
 ## 目录结构
 
 ```text
-Euraka/
+Eureka/
 ├── SKILL.md                          # 核心指令：两轮点选向导、参考图/论文复刻、字体三选一与 600 DPI 双格式导出
 ├── scripts/
 │   └── preview_palettes.py           # 高清色板预览脚本（支持 line / bar / scatter / box / continuous 与自定义微调）
