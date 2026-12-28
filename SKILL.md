@@ -1,5 +1,5 @@
 ---
-name: Euraka
+name: Eureka
 description: >-
   Publication-grade scientific plotting workflow for top academic journals (Nature,
   Science, PNAS, Powder Technology, Chemical Engineering Science, and Chinese core
@@ -10,7 +10,7 @@ description: >-
   vector PDF with reusable Python scripts.
 ---
 
-# 科研顶刊级绘图标准化工作流 (`Euraka`)
+# 科研顶刊级绘图标准化工作流 (`Eureka`)
 
 本 Skill 的核心原则是**消除“开盲盒式”返工，同时把交互做到极简、说大白话、点选即可完成**：
 遵循 **“后台静默诊断与查文献画法 → 第 1 轮卡片定布局与字体 → 第 2 轮看对应图型色板图点选配色 → 一次性输出 ≥ 600 DPI 双格式成品 + 可复用源码 + 论文风格记忆”**。
